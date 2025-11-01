@@ -7,9 +7,7 @@ import lotto.model.OutputWriter;
 import lotto.service.LottoService;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class LottoController {
     private final LottoService lottoService;
@@ -35,7 +33,6 @@ public class LottoController {
     public void check(List<Lotto> lottoList, LottoWinningNumber winningNumber){
         List<LottoResult> results = lottoService.getResult(lottoList, winningNumber);
 
-        // ADD : 로또 결과를 가지고 최종 당첨 내역 출력하는 로직
         OutputWriter.printLottoHistory(results);
     }
 }
