@@ -1,7 +1,7 @@
-package model;
+package lotto.model;
 
 import camp.nextstep.edu.missionutils.Console;
-import dto.LottoWinningNumber;
+import lotto.dto.LottoWinningNumber;
 
 import java.util.Arrays;
 import java.util.List;

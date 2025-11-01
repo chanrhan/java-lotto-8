@@ -1,6 +1,6 @@
-package model;
+package lotto.model;
 
-import domain.Lotto;
+import lotto.dto.LottoResult;
 
 import java.util.List;
 
@@ -9,7 +9,7 @@ public class OutputWriter {
         System.out.printf("[ERROR] %s\n", message);
     }
 
-    public static void printLottoRecipe(List<Lotto> lottoList){
+    public static void printLottoHistory(List<LottoResult> results){
 
     }
 }
