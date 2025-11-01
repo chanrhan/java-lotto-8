@@ -2,9 +2,8 @@ package lotto.service;
 
 import camp.nextstep.edu.missionutils.Randoms;
 import lotto.domain.Lotto;
-import lotto.dto.LottoResult;
 import lotto.dto.LottoWinningNumber;
-import lotto.model.LottoComparer;
+import lotto.model.LottoChecker;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -22,10 +21,10 @@ public class LottoService {
     }
 
     public List<Integer> getResult(List<Lotto> lottoList, LottoWinningNumber winningNumber){
-        LottoComparer lottoComparer = new LottoComparer(winningNumber);
+        LottoChecker lottoChecker = new LottoChecker(winningNumber);
 
         return lottoList.stream()
-                .map(lottoComparer::compare)
+                .map(lottoChecker::check)
                 .collect(Collectors.toList());
     }
 
