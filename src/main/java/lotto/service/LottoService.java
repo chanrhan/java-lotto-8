@@ -21,7 +21,7 @@ public class LottoService {
         return new Lotto(randomNumbers);
     }
 
-    public List<LottoResult> getResult(List<Lotto> lottoList, LottoWinningNumber winningNumber){
+    public List<Integer> getResult(List<Lotto> lottoList, LottoWinningNumber winningNumber){
         LottoComparer lottoComparer = new LottoComparer(winningNumber);
 
         return lottoList.stream()

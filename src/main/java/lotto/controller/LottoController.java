@@ -31,7 +31,7 @@ public class LottoController {
     }
 
     public void check(List<Lotto> lottoList, LottoWinningNumber winningNumber){
-        List<LottoResult> results = lottoService.getResult(lottoList, winningNumber);
+        List<Integer> results = lottoService.getResult(lottoList, winningNumber);
 
         OutputWriter.printLottoHistory(results);
     }

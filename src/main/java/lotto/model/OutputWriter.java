@@ -9,7 +9,7 @@ public class OutputWriter {
         System.out.printf("[ERROR] %s\n", message);
     }
 
-    public static void printLottoHistory(List<LottoResult> results){
+    public static void printLottoHistory(List<Integer> results){
 
     }
 }

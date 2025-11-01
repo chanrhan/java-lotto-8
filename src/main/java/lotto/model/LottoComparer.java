@@ -1,7 +1,6 @@
 package lotto.model;
 
 import lotto.domain.Lotto;
-import lotto.dto.LottoResult;
 import lotto.dto.LottoWinningNumber;
 
 import java.util.List;
@@ -19,7 +18,7 @@ public class LottoComparer {
         this.bonusNumber = bonusNumber;
     }
 
-    public LottoResult compare(Lotto lotto){
-        return null;
+    public Integer compare(Lotto lotto){
+        return LottoRankConverter.convertToRank(lotto.compare(winningNumbers, bonusNumber));
     }
 }
