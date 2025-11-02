@@ -2,6 +2,7 @@ package lotto.view;
 
 import camp.nextstep.edu.missionutils.Console;
 import lotto.dto.LottoWinningNumber;
+import lotto.model.StringParser;
 
 import java.util.Arrays;
 import java.util.List;
@@ -13,7 +14,7 @@ public class InputView {
     private static final String bonusNumberInputInstruction = "보너스 번호를 입력해 주세요.";
 
     public static int readAmount(){
-        int amount = readUntilNoException(amountInputInstruction, InputView::parseInt);
+        int amount = readUntilNoException(amountInputInstruction, StringParser::parseInt);
         validateThousands(amount);
         return amount;
     }
@@ -22,7 +23,7 @@ public class InputView {
         List<Integer> numbers = readUntilNoException(numbersInputInstruction, InputView::separateLottoNumber);
         numbers.forEach(InputView::validateLottoNumberRange);
 
-        int bonusNumber = readUntilNoException(bonusNumberInputInstruction, InputView::parseInt);
+        int bonusNumber = readUntilNoException(bonusNumberInputInstruction, StringParser::parseInt);
         validateLottoNumberRange(bonusNumber);
 
         return new LottoWinningNumber(numbers, bonusNumber);
@@ -40,16 +41,8 @@ public class InputView {
 
     private static List<Integer> separateLottoNumber(String numbersText){
         return Arrays.stream(numbersText.split(","))
-                .map(InputView::parseInt)
+                .map(StringParser::parseInt)
                 .toList();
-    }
-
-    private static int parseInt(String text){
-        try{
-            return Integer.parseInt(text);
-        }catch (NumberFormatException e){
-            throw new IllegalArgumentException("올바른 숫자 형식을 입력해 주세요.");
-        }
     }
 
     private static void validateThousands(int num){
