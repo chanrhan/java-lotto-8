@@ -42,19 +42,15 @@ public class OutputView {
     }
 
     private static String createOutputFormat(LottoResult result, int count) {
-        StringBuilder stringBuilder = new StringBuilder();
-
-        stringBuilder.append(result.matchedCount())
-                .append("개 일치");
-        if (result.matchedWithBonusNumber()) {
-            stringBuilder.append(", 보너스 볼 일치");
+        String bonusMatchMessage = "";
+        if(result.matchedWithBonusNumber()){
+            bonusMatchMessage = ", 보너스 볼 일치";
         }
-        stringBuilder.append("(")
-                .append(String.format("%,d", result.prize()))
-                .append("원) - ")
-                .append(count)
-                .append("개");
-
-        return stringBuilder.toString();
+        return String.format("%d개 일치%s (%,d원) - %d개",
+                result.matchedCount(),
+                bonusMatchMessage,
+                result.prize(),
+                count
+        );
     }
 }
