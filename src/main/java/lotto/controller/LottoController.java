@@ -1,7 +1,7 @@
 package lotto.controller;
 
 import lotto.domain.Lotto;
-import lotto.dto.LottoResult;
+import lotto.dto.LottoHistory;
 import lotto.dto.LottoWinningNumber;
 import lotto.model.OutputWriter;
 import lotto.service.LottoService;
@@ -31,8 +31,8 @@ public class LottoController {
     }
 
     public void check(List<Lotto> lottoList, LottoWinningNumber winningNumber){
-        List<Integer> results = lottoService.getResult(lottoList, winningNumber);
+        LottoHistory history = lottoService.getHistory(lottoList, winningNumber);
 
-        OutputWriter.printLottoHistory(results);
+        OutputWriter.printLottoHistory(history);
     }
 }

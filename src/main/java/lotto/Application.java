@@ -3,10 +3,8 @@ package lotto;
 import camp.nextstep.edu.missionutils.Console;
 import lotto.controller.LottoController;
 import lotto.domain.Lotto;
-import lotto.dto.LottoResult;
 import lotto.dto.LottoWinningNumber;
 import lotto.model.InputReader;
-import lotto.service.LottoService;
 
 import java.util.List;
 

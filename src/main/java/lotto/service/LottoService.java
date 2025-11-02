@@ -2,10 +2,14 @@ package lotto.service;
 
 import camp.nextstep.edu.missionutils.Randoms;
 import lotto.domain.Lotto;
+import lotto.dto.LottoHistory;
+import lotto.dto.LottoResult;
 import lotto.dto.LottoWinningNumber;
 import lotto.model.LottoChecker;
+import lotto.model.LottoRankConverter;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class LottoService {
@@ -20,12 +24,15 @@ public class LottoService {
         return new Lotto(randomNumbers);
     }
 
-    public List<Integer> getResult(List<Lotto> lottoList, LottoWinningNumber winningNumber){
+    public LottoHistory getHistory(List<Lotto> lottoList, LottoWinningNumber winningNumber){
         LottoChecker lottoChecker = new LottoChecker(winningNumber);
 
-        return lottoList.stream()
-                .map(lottoChecker::check)
+        List<Integer> ranks = lottoList.stream()
+                .map(lotto->LottoRankConverter.getRank(lottoChecker.check(lotto)))
+                .filter(rank->!Objects.isNull(rank))
                 .collect(Collectors.toList());
+
+        return new LottoHistory(ranks);
     }
 
 }

@@ -1,6 +1,6 @@
 package lotto.domain;
 
-import lotto.dto.LottoResult;
+import lotto.dto.LottoMatchInfo;
 
 import java.util.List;
 
@@ -12,8 +12,8 @@ public class Lotto {
         this.numbers = numbers;
     }
 
-    public LottoResult compare(List<Integer> winningNumbers, Integer bonusNumber){
-        return new LottoResult(getMatchedCount(winningNumbers), isMatchedWithBonusNumber(bonusNumber));
+    public LottoMatchInfo compare(List<Integer> winningNumbers, Integer bonusNumber){
+        return new LottoMatchInfo(getMatchedCount(winningNumbers), isMatchedWithBonusNumber(bonusNumber));
     }
 
     private int getMatchedCount(List<Integer> winningNumbers){
