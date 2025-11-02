@@ -2,7 +2,7 @@ package lotto.service;
 
 import camp.nextstep.edu.missionutils.Randoms;
 import lotto.domain.Lotto;
-import lotto.dto.LottoCheckHistory;
+import lotto.domain.LottoCheckHistory;
 import lotto.dto.LottoWinningNumber;
 import lotto.model.LottoChecker;
 import lotto.model.LottoRankConverter;

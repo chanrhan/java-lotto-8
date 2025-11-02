@@ -14,7 +14,7 @@ public class Lotto {
         this.numbers = numbers;
     }
 
-    public LottoMatchInfo check(Lotto winningLotto, Integer bonusNumber){
+    public LottoMatchInfo countMatchedNumber(Lotto winningLotto, Integer bonusNumber){
         return new LottoMatchInfo(countEquals(winningLotto), contains(bonusNumber));
     }
 

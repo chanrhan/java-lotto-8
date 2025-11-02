@@ -18,6 +18,6 @@ public class LottoChecker {
     }
 
     public LottoMatchInfo check(Lotto lotto){
-        return lotto.check(winningLotto, bonusNumber);
+        return lotto.countMatchedNumber(winningLotto, bonusNumber);
     }
 }

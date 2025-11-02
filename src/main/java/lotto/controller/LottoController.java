@@ -1,7 +1,7 @@
 package lotto.controller;
 
 import lotto.domain.Lotto;
-import lotto.dto.LottoCheckHistory;
+import lotto.domain.LottoCheckHistory;
 import lotto.dto.LottoWinningNumber;
 import lotto.dto.PurchaseHistory;
 import lotto.view.OutputView;

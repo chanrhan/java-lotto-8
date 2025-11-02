@@ -12,7 +12,7 @@ public class InputView {
     private static final String amountInputInstruction = "구입금액을 입력해 주세요.";
     private static final String numbersInputInstruction = "당첨 번호를 입력해 주세요.";
     private static final String bonusNumberInputInstruction = "보너스 번호를 입력해 주세요.";
-
+    
     public static int readAmount(){
         int amount = readUntilNoException(amountInputInstruction, StringParser::parseInt);
         validateThousands(amount);

@@ -1,7 +1,7 @@
 package lotto.view;
 
 import lotto.domain.Lotto;
-import lotto.dto.LottoCheckHistory;
+import lotto.domain.LottoCheckHistory;
 import lotto.dto.LottoResult;
 import lotto.dto.PurchaseHistory;
 import lotto.model.Calculator;
@@ -10,8 +10,12 @@ import lotto.model.LottoRankConverter;
 import java.util.List;
 
 public class OutputView {
+    private final static String ERROR_PREFIX = "[ERROR]";
+    private final static String WINNING_STATUS_PREFIX = "당첨 통계\n---";
+    private final static String BONUS_MATCHED_MESSAGE = ", 보너스 볼 일치";
+
     public static void printError(String message) {
-        System.out.printf("[ERROR] %s\n", message);
+        System.out.printf("%s %s\n", ERROR_PREFIX, message);
     }
 
     public static void printLottoPurchaseHistory(List<Lotto> lottoList) {
@@ -26,8 +30,7 @@ public class OutputView {
     public static void printTotalStatus(PurchaseHistory purchaseHistory, LottoCheckHistory checkHistory) {
         List<Integer> stats = checkHistory.countGroupByRank();
 
-        System.out.println("당첨 통계");
-        System.out.println("---");
+        System.out.println(WINNING_STATUS_PREFIX);
         for (int i = 4; i >= 0; --i) {
             printLottoResultLine(i + 1, stats.get(i));
         }
@@ -43,9 +46,10 @@ public class OutputView {
 
     private static String createOutputFormat(LottoResult result, int count) {
         String bonusMatchMessage = "";
-        if(result.matchedWithBonusNumber()){
-            bonusMatchMessage = ", 보너스 볼 일치";
+        if (result.matchedWithBonusNumber()) {
+            bonusMatchMessage = BONUS_MATCHED_MESSAGE;
         }
+
         return String.format("%d개 일치%s (%,d원) - %d개",
                 result.matchedCount(),
                 bonusMatchMessage,

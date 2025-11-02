@@ -6,7 +6,6 @@ import lotto.dto.LottoResult;
 
 import java.util.Map;
 
-
 public class LottoRankConverter {
     private static final Map<Integer, LottoResult> prizeByRank = Map.of(
             1, new LottoResult(2000000000, 6, false),
