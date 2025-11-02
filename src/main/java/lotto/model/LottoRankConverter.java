@@ -21,15 +21,15 @@ public class LottoRankConverter {
     }
 
     public static Integer getRank(LottoMatchInfo lottoMatchInfo){
-        if(lottoMatchInfo.matchedCount < 3){
+        if(lottoMatchInfo.matchedCount() < 3){
             return null;
         }
-        if(lottoMatchInfo.matchedCount == 6){
+        if(lottoMatchInfo.matchedCount() == 6){
             return 1;
         }
-        if(lottoMatchInfo.matchedCount == 5 && lottoMatchInfo.matchedWithBonusNumber){
+        if(lottoMatchInfo.matchedCount() == 5 && lottoMatchInfo.matchedWithBonusNumber()){
             return 2;
         }
-        return 8 - lottoMatchInfo.matchedCount;
+        return 8 - lottoMatchInfo.matchedCount();
     }
 }

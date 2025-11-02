@@ -2,8 +2,7 @@ package lotto.service;
 
 import camp.nextstep.edu.missionutils.Randoms;
 import lotto.domain.Lotto;
-import lotto.dto.LottoHistory;
-import lotto.dto.LottoResult;
+import lotto.dto.LottoCheckHistory;
 import lotto.dto.LottoWinningNumber;
 import lotto.model.LottoChecker;
 import lotto.model.LottoRankConverter;
@@ -24,7 +23,7 @@ public class LottoService {
         return new Lotto(randomNumbers);
     }
 
-    public LottoHistory getHistory(List<Lotto> lottoList, LottoWinningNumber winningNumber){
+    public LottoCheckHistory check(List<Lotto> lottoList, LottoWinningNumber winningNumber){
         LottoChecker lottoChecker = new LottoChecker(winningNumber);
 
         List<Integer> ranks = lottoList.stream()
@@ -32,7 +31,7 @@ public class LottoService {
                 .filter(rank->!Objects.isNull(rank))
                 .collect(Collectors.toList());
 
-        return new LottoHistory(ranks);
+        return new LottoCheckHistory(ranks);
     }
 
 }

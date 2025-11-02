@@ -12,7 +12,7 @@ public class StringParser {
         }
     }
 
-    public static List<Integer> splitToIntArray(String numbersText) throws IllegalStateException{
+    public static List<Integer> splitToIntArray(String numbersText) throws IllegalArgumentException{
         return Arrays.stream(numbersText.split(","))
                 .map(StringParser::parseInt)
                 .toList();

@@ -1,8 +1,9 @@
 package lotto.controller;
 
 import lotto.domain.Lotto;
-import lotto.dto.LottoHistory;
+import lotto.dto.LottoCheckHistory;
 import lotto.dto.LottoWinningNumber;
+import lotto.dto.PurchaseHistory;
 import lotto.view.OutputView;
 import lotto.service.LottoService;
 
@@ -20,19 +21,20 @@ public class LottoController {
         this.lottoService = lottoService;
     }
 
-    public List<Lotto> buy(int amount){
+    public PurchaseHistory purchase(int amount){
         int lottoCount = lottoService.getLottoCountForAmount(amount);
         List<Lotto> lottoList = new ArrayList<>();
 
         for(int i=0;i<lottoCount;++i){
             lottoList.add(lottoService.generate());
         }
-        return lottoList;
+        OutputView.printLottoPurchaseHistory(lottoList);
+        return new PurchaseHistory(amount, lottoList);
     }
 
-    public void check(List<Lotto> lottoList, LottoWinningNumber winningNumber){
-        LottoHistory history = lottoService.getHistory(lottoList, winningNumber);
+    public void check(PurchaseHistory purchaseHistory, LottoWinningNumber winningNumber){
+        LottoCheckHistory checkHistory = lottoService.check(purchaseHistory.lottoList(), winningNumber);
 
-        OutputView.printLottoHistory(history);
+        OutputView.printTotalStatus(purchaseHistory, checkHistory);
     }
 }
