@@ -1,9 +1,11 @@
 package lotto.dto;
 
+import lotto.domain.Lotto;
+
 import java.util.List;
 
 public record LottoWinningNumber(
-        List<Integer> numbers,
+        Lotto lotto,
         int bonusNumber
 ) {
 

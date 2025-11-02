@@ -1,6 +1,7 @@
 package lotto.view;
 
 import camp.nextstep.edu.missionutils.Console;
+import lotto.domain.Lotto;
 import lotto.dto.LottoWinningNumber;
 import lotto.model.StringParser;
 
@@ -20,12 +21,11 @@ public class InputView {
 
     public static LottoWinningNumber readWinningNumbers(){
         List<Integer> numbers = readUntilNoException(numbersInputInstruction, InputView::convertToLottoNumbers);
-        numbers.forEach(InputView::validateLottoNumberRange);
 
         int bonusNumber = readUntilNoException(bonusNumberInputInstruction, StringParser::parseInt);
         validateLottoNumberRange(bonusNumber);
 
-        return new LottoWinningNumber(numbers, bonusNumber);
+        return new LottoWinningNumber(new Lotto(numbers), bonusNumber);
     }
 
     private static List<Integer> convertToLottoNumbers(String text){

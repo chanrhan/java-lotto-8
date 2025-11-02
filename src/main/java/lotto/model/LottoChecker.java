@@ -4,22 +4,20 @@ import lotto.domain.Lotto;
 import lotto.dto.LottoMatchInfo;
 import lotto.dto.LottoWinningNumber;
 
-import java.util.List;
-
 public class LottoChecker {
-    private final List<Integer> winningNumbers;
+    private final Lotto winningLotto;
     private final int bonusNumber;
 
     public LottoChecker(LottoWinningNumber winningNumber){
-        this(winningNumber.numbers(), winningNumber.bonusNumber());
+        this(winningNumber.lotto(), winningNumber.bonusNumber());
     }
 
-    public LottoChecker(List<Integer> winningNumbers, int bonusNumber){
-        this.winningNumbers = winningNumbers;
+    public LottoChecker(Lotto winningLotto, int bonusNumber){
+        this.winningLotto = winningLotto;
         this.bonusNumber = bonusNumber;
     }
 
     public LottoMatchInfo check(Lotto lotto){
-        return lotto.compare(winningNumbers, bonusNumber);
+        return lotto.check(winningLotto, bonusNumber);
     }
 }
