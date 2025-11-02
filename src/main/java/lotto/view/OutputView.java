@@ -1,13 +1,12 @@
-package lotto.model;
+package lotto.view;
 
 import lotto.dto.LottoHistory;
-import lotto.dto.LottoMatchInfo;
 import lotto.dto.LottoResult;
+import lotto.model.LottoRankConverter;
 
-import java.util.List;
 import java.util.Map;
 
-public class OutputWriter {
+public class OutputView {
     public static void printError(String message){
         System.out.printf("[ERROR] %s\n", message);
     }

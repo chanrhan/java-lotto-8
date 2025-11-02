@@ -1,4 +1,4 @@
-package lotto.model;
+package lotto.view;
 
 import camp.nextstep.edu.missionutils.Console;
 import lotto.dto.LottoWinningNumber;
@@ -7,22 +7,22 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.function.Function;
 
-public class InputReader {
+public class InputView {
     private static final String amountInputInstruction = "구입금액을 입력해 주세요.";
     private static final String numbersInputInstruction = "당첨 번호를 입력해 주세요.";
     private static final String bonusNumberInputInstruction = "보너스 번호를 입력해 주세요.";
 
     public static int readAmount(){
-        int amount = readUntilNoException(amountInputInstruction, InputReader::parseInt);
+        int amount = readUntilNoException(amountInputInstruction, InputView::parseInt);
         validateThousands(amount);
         return amount;
     }
 
     public static LottoWinningNumber readWinningNumbers(){
-        List<Integer> numbers = readUntilNoException(numbersInputInstruction, InputReader::separateLottoNumber);
-        numbers.forEach(InputReader::validateLottoNumberRange);
+        List<Integer> numbers = readUntilNoException(numbersInputInstruction, InputView::separateLottoNumber);
+        numbers.forEach(InputView::validateLottoNumberRange);
 
-        int bonusNumber = readUntilNoException(bonusNumberInputInstruction, InputReader::parseInt);
+        int bonusNumber = readUntilNoException(bonusNumberInputInstruction, InputView::parseInt);
         validateLottoNumberRange(bonusNumber);
 
         return new LottoWinningNumber(numbers, bonusNumber);
@@ -33,14 +33,14 @@ public class InputReader {
             System.out.println(instruction);
             return parser.apply(Console.readLine());
         }catch (IllegalArgumentException | IllegalStateException e){
-            OutputWriter.printError(e.getMessage());
+            OutputView.printError(e.getMessage());
             return readUntilNoException(instruction, parser);
         }
     }
 
     private static List<Integer> separateLottoNumber(String numbersText){
         return Arrays.stream(numbersText.split(","))
-                .map(InputReader::parseInt)
+                .map(InputView::parseInt)
                 .toList();
     }
 

@@ -3,7 +3,7 @@ package lotto.controller;
 import lotto.domain.Lotto;
 import lotto.dto.LottoHistory;
 import lotto.dto.LottoWinningNumber;
-import lotto.model.OutputWriter;
+import lotto.view.OutputView;
 import lotto.service.LottoService;
 
 import java.util.ArrayList;
@@ -33,6 +33,6 @@ public class LottoController {
     public void check(List<Lotto> lottoList, LottoWinningNumber winningNumber){
         LottoHistory history = lottoService.getHistory(lottoList, winningNumber);
 
-        OutputWriter.printLottoHistory(history);
+        OutputView.printLottoHistory(history);
     }
 }
