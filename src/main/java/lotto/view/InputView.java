@@ -4,7 +4,6 @@ import camp.nextstep.edu.missionutils.Console;
 import lotto.dto.LottoWinningNumber;
 import lotto.model.StringParser;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.function.Function;
 
@@ -20,13 +19,19 @@ public class InputView {
     }
 
     public static LottoWinningNumber readWinningNumbers(){
-        List<Integer> numbers = readUntilNoException(numbersInputInstruction, InputView::separateLottoNumber);
+        List<Integer> numbers = readUntilNoException(numbersInputInstruction, InputView::convertToLottoNumbers);
         numbers.forEach(InputView::validateLottoNumberRange);
 
         int bonusNumber = readUntilNoException(bonusNumberInputInstruction, StringParser::parseInt);
         validateLottoNumberRange(bonusNumber);
 
         return new LottoWinningNumber(numbers, bonusNumber);
+    }
+
+    private static List<Integer> convertToLottoNumbers(String text){
+        List<Integer> splitNumbers = StringParser.splitToIntArray(text);
+        splitNumbers.forEach(InputView::validateLottoNumberRange);
+        return splitNumbers;
     }
 
     private static <T> T readUntilNoException(String instruction, Function<String, T> parser){
@@ -39,11 +44,7 @@ public class InputView {
         }
     }
 
-    private static List<Integer> separateLottoNumber(String numbersText){
-        return Arrays.stream(numbersText.split(","))
-                .map(StringParser::parseInt)
-                .toList();
-    }
+
 
     private static void validateThousands(int num){
         if(num % 1000 != 0){
