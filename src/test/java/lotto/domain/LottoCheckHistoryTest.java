@@ -1,6 +1,6 @@
 package lotto.domain;
 
-import lotto.constant.LottoPrize;
+import lotto.constant.LottoConstant;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -23,10 +23,10 @@ class LottoCheckHistoryTest {
     @Test
     void 로또_결과_총수익_테스트(){
         LottoCheckHistory history1 = new LottoCheckHistory(List.of(1));
-        assertThat(history1.getTotalRevenue()).isEqualTo(LottoPrize.RANK_1);
+        assertThat(history1.getTotalRevenue()).isEqualTo(LottoConstant.RANK_1_PRIZE);
 
         LottoCheckHistory history2 = new LottoCheckHistory(List.of(5,5,5));
-        assertThat(history2.getTotalRevenue()).isEqualTo(LottoPrize.RANK_5 * 3);
+        assertThat(history2.getTotalRevenue()).isEqualTo(LottoConstant.RANK_5_PRIZE * 3);
 
         LottoCheckHistory history3 = new LottoCheckHistory(List.of());
         assertThat(history3.getTotalRevenue()).isEqualTo(0);

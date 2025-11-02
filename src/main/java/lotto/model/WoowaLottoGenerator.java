@@ -1,6 +1,7 @@
 package lotto.model;
 
 import camp.nextstep.edu.missionutils.Randoms;
+import lotto.domain.Lotto;
 
 import java.util.List;
 
@@ -16,7 +17,7 @@ public class WoowaLottoGenerator extends LottoGenerator{
     }
 
     @Override
-    public List<Integer> generate(){
-        return Randoms.pickUniqueNumbersInRange(startInclusive, endInclusive, count);
+    public Lotto generate(){
+        return new Lotto(Randoms.pickUniqueNumbersInRange(startInclusive, endInclusive, count));
     }
 }

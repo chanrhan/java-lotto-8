@@ -27,4 +27,15 @@ public class LottoCheckHistory {
         }
         return sum;
     }
+
+    @Override
+    public boolean equals(Object obj){
+        return hashCode() == obj.hashCode();
+    }
+
+    @Override
+    public int hashCode(){
+        return Objects.hash(ranks);
+    }
+
 }

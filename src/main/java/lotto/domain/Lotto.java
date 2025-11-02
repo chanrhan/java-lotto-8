@@ -1,5 +1,7 @@
 package lotto.domain;
 
+import lotto.constant.CommonConstant;
+import lotto.constant.LottoConstant;
 import lotto.dto.LottoMatchInfo;
 
 import java.util.List;
@@ -22,7 +24,7 @@ public class Lotto {
     public String toString(){
         return String.format("[%s]", numbers.stream()
                 .map(String::valueOf)
-                .collect(Collectors.joining(", ")));
+                .collect(Collectors.joining(CommonConstant.LOTTO_NUMBER_DELIMITER)));
     }
 
     private int countEquals(Lotto winningLotto){
@@ -37,7 +39,7 @@ public class Lotto {
     }
 
     private void validate(List<Integer> numbers) {
-        if (numbers.size() != 6) {
+        if (numbers.size() != LottoConstant.MAX_NUMBER_COUNT) {
             throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
         }
     }
